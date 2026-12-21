@@ -419,6 +419,22 @@ footer .bar .copy{order:2;margin-top:53px}
 .ck .ck-row button,.ck .ck-row .ck-more{padding:2px 2px;font-size:13px;line-height:18px;opacity:.5}
 
 .ck .ck-yes{margin-bottom:0}.ck{padding-bottom:7px}
+
+.lm-photo-btn[hidden]{display:none!important}
+
+/* sent: the submit button slides out to the right, clipped by its form (2026-12-21) */
+.nform.sent{overflow:hidden}
+.gift-form.sent button{background:transparent;color:var(--peach);opacity:1;filter:none!important;scale:1!important;transition:background-color .5s ease,color .5s ease!important}
+.nform.sent button,.gift-form.sent button{pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+.nform.sent button{transform:translateX(90px)!important;scale:1!important;transition:transform .55s cubic-bezier(.55,0,.85,.4)!important}
+
+}
+@media (prefers-reduced-motion:reduce){.nform.sent button{visibility:hidden}}
+/* cookie card leaves to the left, out of the screen */
+@keyframes ckout{to{transform:translateX(calc(-100% - 60px))}}
+.ck.out{animation:ckout .45s cubic-bezier(.55,0,.85,.4) forwards}
+@media (max-width:860px){@keyframes ckout{to{transform:translateX(calc(-100vw))}}}
 </style><style>
 .lg-wash{background:linear-gradient(180deg,#dde8cc 0px,#e9eedb 160px,var(--linen) 420px)}
 .lg-wash>header{background:transparent!important}
@@ -453,4 +469,4 @@ more.addEventListener("click",function(){if(opts.hidden)setOpen(true);else save(
 yes.addEventListener("click",function(){save(true,true)});no.addEventListener("click",function(){save(false,false)});
 window.jtpCookieSettings=function(e){if(e)e.preventDefault();var v=get();a.checked=!!(v&&v.analytics);m.checked=!!(v&&v.ads);setOpen(true);c.hidden=false};
 document.querySelectorAll("[data-cookie-settings]").forEach(function(l){l.addEventListener("click",window.jtpCookieSettings)});
-var v=get();if(v)apply(v);else c.hidden=false})();</script><script>function jtpKit(f,msg,id){var i=f.querySelector("input"),b=f.querySelector("button");if(!i.checkValidity()){i.focus();return}if(f.dataset.busy)return;f.dataset.busy="1";var d=new FormData();d.append("email_address",i.value);fetch("https://app.kit.com/forms/"+(id||"10364152")+"/subscriptions",{method:"POST",body:d,mode:"no-cors"}).then(function(){i.value="";i.placeholder=msg;i.disabled=true;if(b)b.disabled=true;try{if(window.fbq&&window.jtpConsentState&&window.jtpConsentState.ads)fbq("track","Lead");(window.dataLayer=window.dataLayer||[]).push({event:"generate_lead",form:f.className})}catch(x){}}).catch(function(){f.dataset.busy="";i.focus()})}document.querySelectorAll("form.nform").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();jtpKit(f,"Thanks! Check your inbox","10364178")});});document.addEventListener("touchstart",function(){},{passive:true});</script></body></html>
+var v=get();if(v)apply(v);else c.hidden=false})();</script><script>function jtpKit(f,msg,id){var i=f.querySelector("input"),b=f.querySelector("button");if(!i.checkValidity()){i.focus();return}if(f.dataset.busy)return;f.dataset.busy="1";var d=new FormData();d.append("email_address",i.value);fetch("https://app.kit.com/forms/"+(id||"10364152")+"/subscriptions",{method:"POST",body:d,mode:"no-cors"}).then(function(){i.value="";i.placeholder=msg;i.disabled=true;if(b)b.disabled=true;f.classList.add("sent");try{if(window.fbq&&window.jtpConsentState&&window.jtpConsentState.ads)fbq("track","Lead");(window.dataLayer=window.dataLayer||[]).push({event:"generate_lead",form:f.className})}catch(x){}}).catch(function(){f.dataset.busy="";i.focus()})}document.querySelectorAll("form.nform").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();jtpKit(f,"Noted. We’ll talk soon :)","10364178")});});document.addEventListener("touchstart",function(){},{passive:true});</script></body></html>
